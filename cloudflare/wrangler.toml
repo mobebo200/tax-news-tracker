@@ -2,7 +2,5 @@ name = "tax-news-ask"
 main = "worker.js"
 compatibility_date = "2024-11-01"
 
-# بعد إنشاء مفتاح Gemini من Google AI Studio، فعّل السطر التالي
-# وضع اسم الموديل المتاح لحسابك كما يظهر في AI Studio:
-# [vars]
-# MODEL = "REPLACE_WITH_MODEL_ID_FROM_AI_STUDIO"
+[vars]
+MODEL = "gemini-3.8-flash"

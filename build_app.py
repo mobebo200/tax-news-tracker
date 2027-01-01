@@ -113,7 +113,7 @@ ASSISTANT_JS = """
   var answerBox=document.getElementById('answer');
   var statusBox=document.getElementById('status');
   var lastAnswer='';
-  var ASK_ENDPOINT=""; // يُضبط برابط الـ Worker السحابي بعد نشره
+  var ASK_ENDPOINT="https://tax-news-ask.hetastyle8.workers.dev/"; // رابط الـ Worker السحابي
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function norm(s){
     return s.toLowerCase()
