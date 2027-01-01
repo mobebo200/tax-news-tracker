@@ -2,61 +2,113 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b3d5c">
-<title>أخبار الضرائب والمحاسبة</title>
+<meta name="description" content="مرجعك في الضرائب المصرية والمحاسبة وكسب العمل مع آخر الأخبار والقوانين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>دليلي المحاسبي والضريبي</title>
 <style>
-body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#eef2f6;color:#17212b}
-header{position:sticky;top:0;background:#0b3d5c;color:#fff;padding:14px 16px;z-index:10}
-header h1{font-size:20px;margin:0 0 4px}
-header p{margin:0;font-size:13px;opacity:.85}
-main{max-width:760px;margin:14px auto 0;padding:14px}
-section{background:#fff;border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-h2{font-size:18px;color:#0b3d5c;margin:16px 0 8px}
-h3{font-size:16px;color:#0b5fa5;margin:14px 0 6px}
-h4{font-size:14px;margin:12px 0 4px}
-ul{margin:6px 0;padding-right:20px}
-li{margin:8px 0;line-height:1.8;font-size:16px}
-p{line-height:1.8;font-size:15px}
-a{color:#0b5fa5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f1f5f9;color:#16212c;-webkit-tap-highlight-color:transparent}
+a{color:#0b5fa5;word-break:break-word}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0b3d5c,#0f4c73);color:#fff;padding:12px 14px 12px}
+header h1{font-size:19px;margin:0 0 2px}
+header p{margin:0 0 10px;font-size:12px;opacity:.85}
+.searchbox{position:relative}
+.searchbox input{width:100%;padding:12px 38px 12px 12px;border:none;border-radius:12px;font-size:16px;background:#fff;color:#16212c}
+.searchbox .ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#6b7a89;font-size:17px}
+#searchInfo{font-size:12px;opacity:.9;min-height:15px;margin-top:5px}
+main{max-width:760px;margin:0 auto;padding:12px 12px 24px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 4px rgba(15,40,60,.08)}
+h2{font-size:17px;color:#0b3d5c;margin:4px 0 8px}
+h3{font-size:16px;color:#0b5fa5;margin:12px 0 6px}
+h4{font-size:14px;color:#0b3d5c;margin:12px 0 4px;border-right:3px solid #0b5fa5;padding-right:8px}
+ul{margin:6px 0;padding-right:18px}
+li{margin:8px 0;line-height:1.8;font-size:15px}
+p{line-height:1.8;font-size:14px;margin:8px 0}
 code{background:#eef2f6;border-radius:4px;padding:1px 5px;font-size:13px}
-hr{border:none;border-top:1px solid #d7e0e8;margin:14px 0}
-details summary{cursor:pointer;font-size:16px;font-weight:bold;color:#0b3d5c}
+hr{border:none;border-top:1px solid #dbe4ec;margin:14px 0}
+.intro p{font-size:13px;color:#5b6b7a}
+
+/* المساعد */
 .assistant{border:2px solid #0b5fa5}
-.assistant input[type=text]{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9c9d6;border-radius:10px;font-size:16px;margin:8px 0}
-.assistant button{border:none;border-radius:10px;padding:11px 14px;font-size:16px;margin:4px 0 4px 6px;cursor:pointer}
-#micBtn{background:#0b5fa5;color:#fff}
-#askBtn{background:#12805c;color:#fff}
-#speakBtn{background:#eef2f6;color:#0b3d5c;border:1px solid #b9c9d6}
-#status{color:#6b7a89;font-size:13px;min-height:18px}
-#answer{background:#f7fafc;border-radius:10px;padding:10px 12px;margin-top:10px}
+.assistant h2{margin-top:0}
+.askrow{display:flex;gap:8px;margin:8px 0}
+.askrow input{flex:1;min-width:0;padding:12px;border:1px solid #b9c9d6;border-radius:12px;font-size:16px}
+.btn{border:none;border-radius:12px;padding:12px 16px;font-size:15px;cursor:pointer;font-weight:bold}
+.btn-mic{background:#0b5fa5;color:#fff;white-space:nowrap}
+.btn-ask{background:#12805c;color:#fff}
+.btn-speak{background:#eef2f6;color:#0b3d5c;border:1px solid #b9c9d6}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.chip{border:1px solid #b9c9d6;background:#f7fafc;color:#0b3d5c;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.chip:active{background:#e3ecf3}
+#status{color:#6b7a89;font-size:13px;min-height:18px;margin-top:6px}
+#answer{background:#f7fafc;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.8}
 #answer:empty{display:none}
-footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
+#answer ul{padding-right:18px}
+
+/* التبويبات */
+.tabs{display:flex;gap:6px;background:#e3ebf2;border-radius:14px;padding:4px;margin:0 0 12px}
+.tab{flex:1;border:none;background:transparent;border-radius:11px;padding:11px 8px;font-size:15px;font-weight:bold;color:#3d5062;cursor:pointer}
+.tab.active{background:#fff;color:#0b3d5c;box-shadow:0 1px 3px rgba(15,40,60,.12)}
+.pane{display:none}
+.pane.active{display:block}
+body.searching .tabs{display:none}
+body.searching .pane{display:block}
+body.searching .pane .card{display:none}
+
+details.ref-card summary{cursor:pointer;font-size:16px;font-weight:bold;color:#0b3d5c;list-style-position:outside;line-height:1.6}
+details.ref-card[open] summary{margin-bottom:6px}
+.news-card .date{font-size:15px;color:#0b3d5c;background:#eaf2f8;border-radius:10px;padding:8px 10px;margin:0 0 8px}
+footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 12px 22px;line-height:1.7}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <header>
-<h1>أخبار الضرائب والمحاسبة 🇪🇬</h1>
-<p>آخر تحديث: 2027-01-01 21:14 — دوس «المصدر الرسمي» تحت أي خبر للتأكيد بس</p>
+<h1>دليلي المحاسبي والضريبي 🇪🇬</h1>
+<p>آخر تحديث: 2027-01-01 22:02 — الأخبار والقوانين من المصادر الرسمية</p>
+<div class="searchbox">
+<input id="search" type="text" placeholder="ابحث في الأخبار والمرجع...">
+<span class="ico">🔍</span>
+</div>
+<div id="searchInfo"></div>
 </header>
 <main>
 
-<section class="assistant">
+<section class="assistant card">
 <h2>🎧 مساعدك الشخصي — اسأل واسمع</h2>
-<button id="micBtn" type="button">🎤 اسأل بصوتك</button>
-<button id="speakBtn" type="button">🔊 اسمع الإجابة</button>
-<input id="q" type="text" placeholder="اسأل عن أي حاجة في الضرائب أو المحاسبة... مثال: كسب العمل">
-<button id="askBtn" type="button">اسأل</button>
-<label><input id="autoSpeak" type="checkbox" checked> نطق الإجابة بصوت</label>
+<div class="askrow">
+<input id="q" type="text" placeholder="اسأل عن أي حاجة في الضرائب أو المحاسبة...">
+<button id="micBtn" class="btn btn-mic" type="button">🎤 اتكلم</button>
+</div>
+<div class="btnrow">
+<button id="askBtn" class="btn btn-ask" type="button">اسأل</button>
+<button id="speakBtn" class="btn btn-speak" type="button">🔊 اسمع الإجابة</button>
+<label><input id="autoSpeak" type="checkbox" checked> نطق الإجابة</label>
+</div>
+<div class="chips">
+<button class="chip" type="button" data-q="مواعيد الإقرارات">مواعيد الإقرارات</button>
+<button class="chip" type="button" data-q="كسب العمل">كسب العمل</button>
+<button class="chip" type="button" data-q="القيمة المضافة">القيمة المضافة</button>
+<button class="chip" type="button" data-q="التأمينات">التأمينات</button>
+<button class="chip" type="button" data-q="معايير المحاسبة">معايير المحاسبة</button>
+<button class="chip" type="button" data-q="كتب دورية">كتب دورية</button>
+</div>
 <div id="status"></div>
 <div id="answer"></div>
 </section>
 
-<section id="news">
-<h2>آخر الأخبار</h2>
-<p>آخر المستجدات من المصادر الرسمية — الروابط للتأكيد فقط.</p>
-<h3>2027-01-01 — أول فحص (مصلحة الضرائب + وزارة المالية)</h3>
-<h4>مواعيد إقرارات</h4>
+<nav class="tabs">
+<button class="tab active" type="button" data-tab="news">📰 الأخبار</button>
+<button class="tab" type="button" data-tab="reference">📚 المرجع والقوانين</button>
+</nav>
+<section id="news" class="pane active">
+<div class="intro"><p>آخر المستجدات من المصادر الرسمية — الروابط للتأكيد فقط.</p></div>
+<article class="card news-card"><h3 class="date">2027-01-01 — أول فحص (مصلحة الضرائب + وزارة المالية)</h3><h4>مواعيد إقرارات</h4>
 <ul>
 <li>بدء موسم تقديم الإقرارات الضريبية عن عام 2026: الأفراد حتى 31 مارس، والشركات حتى 30 أبريل. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/bd-mwsm-tqdym-alaqrarat-aldrybyt-n-am-2026-fy-alawl-mn-ynayr-alqadm-wystmr-hty-31-mars" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li>مد فترة تقديم إقرارات الضريبة العقارية بكل الحوافز والتسهيلات حتى 31 مارس 2027. المصدر: وزارة المالية <a href="https://mof.gov.eg/ar/media/ministry-news/news-128" target="_blank" rel="noopener">المصدر الرسمي</a></li>
@@ -67,55 +119,142 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
 <li>31 ديسمبر 2026 هو آخر موعد لاستقبال الطلبات الجديدة بشرط وجود نزاع قائم أمام المحاكم أو لجان الطعن لم يُفصل فيه. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/31-dysmbr-2026-hw-akhr-mwd-lastqbal-altlbat-aljdydt-bshrt-wjwd-nza-qaym-amam-almhakm-aw-ljan" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li>طرح وثيقة السياسات الضريبية للنقاش في الربع الأول من 2027. المصدر: وزارة المالية <a href="https://mof.gov.eg/ar/media/press-releases/news-124" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 </ul>
+<h4>كتب دورية وتعليمات تنفيذية (من صفحات المصلحة الرسمية)</h4>
+<ul>
+<li>الكتاب الدوري رقم 7 لسنة 2026: بمناسبة صدور القانون رقم 157 لسنة 2025 بتعديل بعض أحكام قانون القيمة المضافة رقم 67 لسنة 2016، بإضافة مسلسل جديد للبند (أولاً) من جدول السلع والخدمات المرافق للقانون برقم 16 (البترول الخام) يخضع لضريبة الجدول بفئة 10% من القيمة. يحتاج مراجعة محاسبية. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/periodic-books-instruction/other" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>الكتاب الدوري رقم 3 لسنة 2026: تعديل الكتاب الدوري رقم 7 لسنة 2023 بخصوص الاحتفاظ برقم التسجيل الضريبي عند تغيير الكيان القانوني. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/periodic-books-instruction/periodical-books" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>الكتاب الدوري رقم 4 لسنة 2026: خطة الفحص السنوية للمصلحة حتى 30 يونيو 2027. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/periodic-books-instruction/periodical-books" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>الكتاب الدوري رقم 1 لسنة 2026: سعر الائتمان والخصم المعلن من البنك المركزي. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/periodic-books-instruction/periodical-books" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>تعليمات تنفيذية: استدراك رقم 8 لسنة 2026 للتعليمات 17 لسنة 2025 (قواعد وضوابط تطبيق أحكام قوانين مبادرة التسهيلات الضريبية)، وملحق 2 لسنة 2026 للتعليمات 19 لسنة 2025 (البت في حالات الربط لعدم الطعن)، وملحق 1 لسنة 2026 للتعليمات 28 لسنة 2022 (رفع الحجز)، وملحق 32 لسنة 2026 للتعليمات 96 لسنة 2022 (المصوغات بالتجزئة). المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/periodic-books-instruction/procedural-instructions" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>نماذج منظومة توحيد معايير احتساب ضريبة المرتبات والأجور لسنة 2026 متاحة (الاحتساب الشهري للقطاع الخاص والقطاع العام والحكومي، ونماذج التسويات). المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/payroll-forms" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+</ul>
 <h4>منظومات وتعليمات</h4>
 <ul>
 <li>دليل إرشادي على الموقع الإلكتروني للمصلحة يتضمن الأسئلة والأجوبة الشائعة والأمثلة العملية. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/wfrna-dlylana-arshadyana-ytdmn-alasylt-walajwbt-alshayt-walamthlt-almlyt-ly-almwq-alalktrwny" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li>منصة المشورة الضريبية تتيح مشاركة مجتمع الأعمال في مناقشة مشروعات القوانين والتعليمات والقرارات الضريبية (26 نوفمبر 2026). المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/mnst-almshwrt-aldrybyt-ttyh-msharkt-mjtm-alamal-fy-mnaqsht-mshrwat-alqwanyn-waltlymat" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li>التحول الرقمي والتسهيلات الضريبية مساران متكاملان لتطوير الإدارة الضريبية وتعزيز الثقة مع مجتمع الأعمال. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/althwl-alrqmy-waltshylat-aldrybyt-msaran-mtkamlan-lttwyr-aladart-aldrybyt-wtzyz-althqt-m-mjtm" target="_blank" rel="noopener">المصدر الرسمي</a></li>
-</ul>
+</ul></article>
 </section>
-<section id="reference">
-<details>
-<summary>المرجع والقوانين السارية — للتوسع عند الحاجة</summary>
-<p>آخر تحقق من المصادر الرسمية: <strong>2027-01-01</strong></p>
-<p>هذا الملف خريطة مصادر وقوانين للمتابعة اليومية. النص الملزم الوحيد لأي قانون أو قرار هو المنشور في <strong>الجريدة الرسمية (الوقائع المصرية)</strong>؛ أخبار المواقع الرسمية للتنبيه وسرعة العلم بالخبر. لا يُعتمد أي تعديل في نسب أو شرائح إلا من النص الرسمي المنشور وبعد مراجعته محاسبيًا.</p>
-<h3>المصادر الرسمية للمتابعة</h3>
+<section id="reference" class="pane">
+<div class="card"><p>آخر تحقق من المصادر الرسمية: <strong>2027-01-01</strong></p>
+<p>هذا الملف هو المرجع الأساسي لأي سؤال في الضرائب المصرية والمحاسبة وشغل المحاسب. النص الملزم الوحيد لأي قانون أو قرار هو المنشور في <strong>الجريدة الرسمية (الوقائع المصرية)</strong>؛ أخبار المواقع الرسمية للتنبيه وسرعة العلم بالخبر. لا يُعتمد أي تعديل في نسب أو شرائح أو مواعيد إلا من النص الرسمي المنشور وبعد مراجعته محاسبيًا.</p></div>
+<details class="card ref-card" open><summary>0) إزاي تستخدم المرجع</summary><ul>
+<li>اسأل بأي صيغة في شريط «اسأل» فوق: اكتب أو دوس الميكروفون. المساعد يجاوب من هذا الملف ومن سجل الأخبار، وما يخترعش أرقام.</li>
+<li>لو المعلومة مش موجودة في الملفات، المساعد يقولك إنها مش مسجلة ويديك رابط المصدر الرسمي تتأكد منه.</li>
+<li>«الكتب الدورية والتعليمات» و«الأخبار» بيتحدثوا في الفحص الدوري كل 3 أيام وفي <code>data/tax_news_digest.md</code>.</li>
+<li>أي رقم يمس نسبًا أو شرائح أو مواعيد: خد بالك أنه «يحتاج مراجعة محاسبية» لحد ما تتأكد من النص المنشور.</li>
+</ul></details>
+<details class="card ref-card"><summary>1) المصادر الرسمية للمتابعة</summary><h4>مصلحة الضرائب المصرية (ETA)</h4>
 <ul>
-<li><strong>مصلحة الضرائب المصرية (ETA)</strong> — الأخبار والمستجدات: <a href="https://eta.gov.eg/ar/news" target="_blank" rel="noopener">المصدر الرسمي</a></li>
-<li>إقرارات المرتبات والأجور (كسب العمل): نماذج إقرارات المرتبات <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-almrtbat" target="_blank" rel="noopener">المصدر الرسمي</a> — وخدمات الاستعلام لمنظومة توحيد معايير احتساب ضريبة المرتبات والأجور <a href="https://eta.gov.eg/ar/uptcp-inq" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>الأخبار والمستجدات: <a href="https://eta.gov.eg/ar/news" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>الكتب الدورية: <a href="https://eta.gov.eg/ar/periodic-books-instruction/periodical-books" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>التعليمات التنفيذية: <a href="https://eta.gov.eg/ar/periodic-books-instruction/procedural-instructions" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>تعليمات أخرى: <a href="https://eta.gov.eg/ar/periodic-books-instruction/other" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>أسعار العملات والذهب (تُستخدم في التقديرات): <a href="https://eta.gov.eg/ar/periodic-books-instruction/gold-currency" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>نماذج منظومة توحيد معايير احتساب ضريبة المرتبات والأجور: <a href="https://eta.gov.eg/ar/payroll-forms" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>خدمات الاستعلام لمنظومة ضريبة المرتبات والأجور: <a href="https://eta.gov.eg/ar/uptcp-inq" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>نماذج إقرارات المرتبات: <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-almrtbat" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li>نماذج إقرارات الخصم والتحصيل تحت الحساب: <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-alkhsm-walthsyl" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li>نماذج إقرارات القيمة المضافة: <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-alqymt-almdaft" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>نماذج الدمغة: <a href="https://eta.gov.eg/ar/content/nmadhj-aldmght" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>نماذج رسم التنمية: <a href="https://eta.gov.eg/ar/development_drawing_models" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>نماذج رد الضريبة: <a href="https://eta.gov.eg/ar/content/nmadhj-rd-aldrybt" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>المنشورات والأدلة (دليل الخدمات وغيره): <a href="https://eta.gov.eg/ar/content/almnshwrat-waladlt" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li>الندوات الضريبية (أونلاين): <a href="https://www.eta.gov.eg/ar/online-meeting" target="_blank" rel="noopener">المصدر الرسمي</a></li>
-<li>منصة المشورة الضريبية لمناقشة مشروعات القوانين والتعليمات والقرارات: تُتابَع عبر أخبار المصلحة.</li>
-<li><strong>وزارة المالية</strong> — أخبار الوزارة: <a href="https://mof.gov.eg/ar/media/ministry-news" target="_blank" rel="noopener">المصدر الرسمي</a> — والتصريحات الصحفية: <a href="https://mof.gov.eg/ar/media/press-releases" target="_blank" rel="noopener">المصدر الرسمي</a></li>
-<li><strong>الجريدة الرسمية (الوقائع المصرية)</strong> — النص الرسمي الملزم لأي قانون أو قرار يُنشر.</li>
-<li><strong>الهيئة القومية للتأمين الاجتماعي</strong> — اشتراكات التأمينات على المرتبات والأجور (تُحسب بجانب ضريبة كسب العمل عند تقدير تكلفة الأجور).</li>
-<li><strong>معايير المحاسبة المصرية</strong> — قرارات النشر والتعديل الصادرة رسميًا (وزارة المالية / الهيئة العامة للرقابة المالية حسب نوع الجهة الخاضعة)؛ تُتابَع من نفس مصادر وزارة المالية والهيئة.</li>
 </ul>
-<h3>القوانين السارية — خريطة عامة</h3>
-<p>تحقق دائمًا من آخر التعديلات المنشورة قبل الاعتماد على أي رقم أو شريحة:</p>
+<h4>وزارة المالية</h4>
 <ul>
-<li><strong>قانون ضريبة الدخل رقم 91 لسنة 2005 وتعديلاته</strong> — يشمل ضريبة كسب العمل (المرتبات والأجور) والنشاط التجاري والمهني وغيرها. موسم الإقرارات عن عام 2026 (حسب خبر المصلحة): الأفراد حتى 31 مارس، والشركات حتى 30 أبريل.</li>
-<li><strong>قانون الضريبة على القيمة المضافة رقم 67 لسنة 2016 وتعديلاته</strong> وجداول الضريبة الخاصة به — الأساس الذي بني عليه برنامج VAT Pro (نسب 14% و5% وغيرها تخضع لأي تعديلات منشورة).</li>
-<li><strong>قانون الإجراءات الضريبية الموحد رقم 206 لسنة 2020 وتعديلاته</strong> — الإقرارات، الفاتورة والإيصال الإلكتروني، الفحص، والتظلم/الطعن.</li>
+<li>أخبار الوزارة: <a href="https://mof.gov.eg/ar/media/ministry-news" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>التصريحات الصحفية: <a href="https://mof.gov.eg/ar/media/press-releases" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+</ul>
+<h4>الجريدة الرسمية</h4>
+<ul>
+<li>الجريدة الرسمية (الوقائع المصرية): النص الرسمي الملزم لأي قانون أو قرار. راجعها دائمًا قبل الاعتماد على أي نسبة أو شريحة أو موعد.</li>
+</ul>
+<h4>التأمينات الاجتماعية</h4>
+<ul>
+<li>الهيئة القومية للتأمين الاجتماعي: اشتراكات التأمينات على المرتبات والأجور. تُحسب بجانب ضريبة كسب العمل عند تقدير تكلفة الأجور.</li>
+</ul>
+<h4>معايير المحاسبة والمراجعة</h4>
+<ul>
+<li>الهيئة العامة للرقابة المالية (FRA) — معايير المحاسبة المصرية والتشريعات المرتبطة: <a href="https://fra.gov.eg/" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>الجهاز المركزي للمحاسبات (ASA) — معايير المحاسبة والرقابة والدليل المحاسبي الموحد: <a href="https://asa.gov.eg/Standards.aspx" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>جمعية المحاسبين والمراجعين المصرية (ESAA) — المعايير والأدلة المهنية: <a href="https://portal.esaa.org.eg/standards" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>مكتبة جمعية المحاسبين الرقمية (مجلة المحاسب والأعداد السابقة): <a href="http://emdash.esaa.org.eg/publications" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>وزارة الاستثمار والتجارة الخارجية — التشريعات (معايير المحاسبة والمراجعة): <a href="https://mift.gov.eg/legislation/category/3" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+</ul></details>
+<details class="card ref-card"><summary>2) القوانين السارية — خريطة عامة</summary><p>تحقق دائمًا من آخر التعديلات المنشورة قبل الاعتماد على أي رقم أو شريحة:</p>
+<ul>
+<li><strong>قانون ضريبة الدخل رقم 91 لسنة 2005 وتعديلاته</strong> — يشمل ضريبة كسب العمل (المرتبات والأجور) والنشاط التجاري والمهني والأرباح الرأسمالية وغيرها. موسم الإقرارات عن عام 2026 (حسب خبر المصلحة): الأفراد حتى 31 مارس، والشركات حتى 30 أبريل.</li>
+<li><strong>قانون الضريبة على القيمة المضافة رقم 67 لسنة 2016 وتعديلاته</strong> وجدول السلع والخدمات المرافق له. من آخر التعديلات: <strong>القانون رقم 157 لسنة 2025</strong> (أضاف بندًا جديدًا للجدول — راجع الكتاب الدوري 7 لسنة 2026 في سجل الأخبار). النسب الأساسية مثل 14% و5% تخضع لأي تعديلات منشورة.</li>
+<li><strong>قانون الإجراءات الضريبية الموحد رقم 206 لسنة 2020 وتعديلاته</strong> — الإقرارات، الفاتورة والإيصال الإلكتروني، الفحص، والتظلم والطعن.</li>
 <li><strong>قانون التأمينات الاجتماعية والمعاشات رقم 148 لسنة 2019</strong> — اشتراكات التأمينات المستحقة على المرتبات.</li>
-<li><strong>قانون الضريبة على العقارات المبنية رقم 196 لسنة 2008 وتعديلاته</strong> — انظر خبر وزارة المالية بمد فترة الإقرارات حتى 31 مارس 2027 في ملخص اليوم.</li>
+<li><strong>قانون الضريبة على العقارات المبنية رقم 196 لسنة 2008 وتعديلاته</strong> — انظر خبر وزارة المالية بمد فترة الإقرارات حتى 31 مارس 2027 في سجل الأخبار.</li>
 <li><strong>قانون الجمارك رقم 207 لسنة 2020 وتعديلاته</strong> — توجد تعديلات جديدة وافق عليها مجلس النواب (خبر وزارة المالية)؛ يُتحقق من النص المنشور وتاريخ العمل به قبل أي اعتماد.</li>
-<li><strong>معايير المحاسبة المصرية (EAS)</strong> — تُتابَع قرارات نشرها وتعديلاتها أولًا بأول من المصادر الرسمية أعلاه.</li>
+<li><strong>قانون الدمغة</strong> ونماذجه المعتمدة من المصلحة — تابع نماذج الدمغة على موقع المصلحة.</li>
+<li><strong>معايير المحاسبة المصرية (EAS)</strong> — الإصدار المطبق بقرار وزير الاستثمار رقم 110 لسنة 2015 وتعديلاته اللاحقة (منها معايير الأدوات المالية والإيراد وعقود التأجير وعقود التأمين بإصدارات 2024). تُتابَع قرارات نشرها وتعديلاتها من هيئة الرقابة المالية والجهاز المركزي للمحاسبات والجمعية.</li>
+<li><strong>النظام المحاسبي الموحد</strong> — للوحدات الخاضعة له، مع الدليل المحاسبي والقوائم المالية وتعديلات الجهاز المركزي للمحاسبات.</li>
+</ul></details>
+<details class="card ref-card"><summary>3) دورة شغل المحاسب اليومي — قائمة مراجعة</summary><ul>
+<li><strong>المستندات</strong>: تجميع الفواتير والإيصالات ومستندات الصرف والقبض والتسويات، والتأكد من الفاتورة الإلكترونية.</li>
+<li><strong>القيود</strong>: تسجيل اليومية، ومراجعة الحسابات المدينة والدائنة، والمطابقة البنكية.</li>
+<li><strong>المخزون والأصول</strong>: الجرد، والإهلاك، ومطابقة الأرصدة مع كشوف الموردين والعملاء.</li>
+<li><strong>المرتبات</strong>: تجهيز نموذج الاحتساب الشهري لضريبة المرتبات من منظومة المصلحة، وحساب التأمينات، ثم إقرار المرتبات.</li>
+<li><strong>الضرائب</strong>: الخصم والتحصيل تحت الحساب، والقيمة المضافة، والدمغة، ورسم التنمية — كل واحد بإقراره ونماذجه.</li>
+<li><strong>الإقرارات السنوية</strong>: إقرار الدخل للأفراد أو الشركات حسب المواعيد المعلنة، مع مراجعة الفروق والتسويات قبل التقديم.</li>
+<li><strong>القوائم المالية</strong>: إعدادها وفق معايير المحاسبة المصرية والإفصاح المطلوب.</li>
+</ul></details>
+<details class="card ref-card"><summary>4) ضريبة كسب العمل (المرتبات والأجور) — خطوات عملية</summary><ul>
+<li>سجّل كل العاملين والبيانات المطلوبة (الراتب، البدلات، المزايا العينية).</li>
+<li>استخدم نموذج الاحتساب الشهري المعتمد من المنظومة (للقطاع الخاص، وللقطاع العام والحكومي) من صفحة نماذج المنظومة.</li>
+<li>احسب الضريبة المستحقة شهريًا واخصمها من المرتب.</li>
+<li>أرسل الإقرار الشهري على المنظومة في موعده.</li>
+<li>في نهاية السنة اجهّز نماذج التسويات السنوية (نماذج 7 و8 و4 وغيرها حسب النماذج المعلنة) وقدّم الإقرار السنوي.</li>
+<li>احتفظ بالملفات والمستندات بما يطابق متطلبات القانون، وجهّز للفحص.</li>
 </ul>
-<h3>قواعد الشغل عند نزول أي خبر جديد</h3>
-<ul>
+<p>ملاحظة: النسب والشرائح والإعفاءات الشخصية تتغير بالقانون المنشور. راجع أحدث النماذج على موقع المصلحة قبل الحساب.</p></details>
+<details class="card ref-card"><summary>5) الضريبة على القيمة المضافة</summary><ul>
+<li>الفاتورة والإيصال الإلكتروني هما الأصل في التعامل مع المصلحة.</li>
+<li>راجع جدول السلع والخدمات المرافق للقانون لمعرفة الفئة المنطبقة (نسبة أساسية أو فئات الجدول) قبل الفوترة.</li>
+<li>تقديم الإقرار ورد الضريبة يكون وفق النماذج والإجراءات المعلنة على موقع المصلحة.</li>
+</ul></details>
+<details class="card ref-card"><summary>6) الإجراءات الضريبية الموحد والمنظومات الإلكترونية</summary><ul>
+<li>قانون 206 لسنة 2020 ينظم الإقرارات والفحص والتظلم والطعن والفاتورة الإلكترونية.</li>
+<li>متابعة التسهيلات الضريبية ومبادرة التسهيلات: تُراجع الكتب الدورية والتعليمات التنفيذية (منها تعليمات 17 لسنة 2025 واستدراكاتها).</li>
+<li>منصة المشورة الضريبية تتيح مشاركة مجتمع الأعمال في مناقشة مشروعات القوانين والتعليمات.</li>
+</ul></details>
+<details class="card ref-card"><summary>7) التأمينات الاجتماعية على المرتبات</summary><ul>
+<li>اشتراكات قانون 148 لسنة 2019 تُحسب على الأجر وتتوزع بين صاحب العمل والعامل.</li>
+<li>راجع الهيئة القومية للتأمين الاجتماعي وأحدث الحد الأدنى والحد الأقصى للأجر الخاضع للاشتراك قبل الحساب.</li>
+</ul></details>
+<details class="card ref-card"><summary>8) الضريبة العقارية والجمارك والدمغة ورسم التنمية</summary><ul>
+<li><strong>العقارية</strong>: قانون 196 لسنة 2008 وتعديلاته؛ آخر خبر بمد فترة الإقرارات حتى 31 مارس 2027 (وفق وزارة المالية).</li>
+<li><strong>الجمارك</strong>: قانون 207 لسنة 2020 وتعديلاته الجديدة بعد موافقة مجلس النواب — يُتحقق من النص وتاريخ العمل.</li>
+<li><strong>الدمغة ورسم التنمية</strong>: النماذج والإجراءات على موقع المصلحة.</li>
+</ul></details>
+<details class="card ref-card"><summary>9) معايير المحاسبة المصرية — روشتة سريعة</summary><ul>
+<li>الإطار العام: إعداد وعرض القوائم المالية (محدث 2015).</li>
+<li>معايير مهمة حديثة: 47 الأدوات المالية، 48 الإيراد من العقود مع العملاء، 49 عقود التأجير، 50 عقود التأمين (إصدارات 2024).</li>
+<li>فيه إصدار مبسط للشركات الصغيرة والمتوسطة.</li>
+<li>أي معالجة أو إفصاح في القوائم: ارجع لنص المعيار وتعديلاته من المصادر الرسمية أعلاه، وحدد إذا كان العميل شركة مسجلة بالبورصة أو غيرها.</li>
+</ul></details>
+<details class="card ref-card"><summary>10) الكتب والدوريات المهنية</summary><ul>
+<li>مجلة المحاسب (جمعية المحاسبين والمراجعين المصرية) — من المكتبة الرقمية بتاعة الجمعية.</li>
+<li>دليل الخدمات بمصلحة الضرائب (الإصدار الأول والثاني) من صفحة المنشورات والأدلة.</li>
+<li>المنشورات والأدلة والكتالوجات المهنية على مواقع الجمعية والهيئة العامة للرقابة المالية.</li>
+<li>الكتب الدورية والتعليمات التنفيذية على موقع المصلحة (مرقمة وبتاريخ إصدارها ومرفقات).</li>
+</ul></details>
+<details class="card ref-card"><summary>11) قواعد الشغل عند نزول خبر أو سؤال جديد</summary><ul>
 <li>النص الرسمي في الجريدة الرسمية أولًا، وخبر الموقع الرسمي لسرعة التنبيه.</li>
-<li>تصنيف الخبر: قانون / قرار / تعليمات مصلحة / تعديل نماذج أو منظومة إلكترونية / مواعيد إقرارات.</li>
+<li>تصنيف الخبر: قانون / قرار / تعليمات مصلحة / كتاب دوري / تعديل نماذج أو منظومة / مواعيد إقرارات.</li>
 <li>لو الخبر يمس نسبًا أو شرائح أو مواعيد: يُعلَّم «يحتاج مراجعة محاسبية» ولا يُعتمد إلا بعد التحقق من النص الرسمي.</li>
 <li>تسجيل كل جديد في <code>data/tax_news_digest.md</code> بتاريخ الاطلاع ورابط المصدر الرسمي.</li>
-</ul>
-<h3>الفحص التلقائي</h3>
-<p>يوجد فحص تلقائي مجدول في OpenCode كل 3 أيام يراجع المصادر الرسمية أعلاه، ويضيف الجديد فقط إلى <code>data/tax_news_digest.md</code>، ويحدّث صفحة التليفون (<code>app/index.html</code>) عبر <code>build_app.py</code>، ويلخص لك ما يستحق الانتباه. تفاصيل الجدولة في أداة <code>automation.list</code> داخل OpenCode.</p>
-</details>
+<li>لا نخترع أرقامًا أو مواعيد؛ لو مش متأكد نصرّح ونراجع المصدر الرسمي.</li>
+</ul></details>
+<details class="card ref-card"><summary>12) الفحص التلقائي</summary><p>يوجد فحص دوري (كل 3 أيام) يراجع المصادر الرسمية أعلاه (أخبار المصلحة والوزارة، الكتب الدورية، التعليمات التنفيذية)، ويضيف الجديد فقط إلى <code>data/tax_news_digest.md</code>، ويحدّث صفحة التليفون (<code>app/index.html</code>) عبر <code>build_app.py</code>، ويلخص لك ما يستحق الانتباه. تفاصيل الجدولة في أداة <code>automation.list</code> داخل OpenCode.</p></details>
 </section>
-<footer>الخبر من المصادر الرسمية — والنص الملزم لأي قانون هو المنشور في الجريدة الرسمية.</footer>
 </main>
+<footer>الخبر من المصادر الرسمية — والنص الملزم لأي قانون هو المنشور في الجريدة الرسمية.</footer>
 <script>
 
 (function(){
@@ -127,28 +266,29 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
   var answerBox=document.getElementById('answer');
   var statusBox=document.getElementById('status');
   var lastAnswer='';
-  var ASK_ENDPOINT="https://tax-news-ask.hetastyle8.workers.dev/"; // رابط الـ Worker السحابي
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  // نفس الموقع لو شغال على Cloudflare، وإلا رابط الـ Worker السحابي
+  var ASK_ENDPOINT=(location.hostname.indexOf('workers.dev')>=0 || location.hostname.indexOf('hetastyle')>=0) ? '/ask' : 'https://tax-news-ask.hetastyle8.workers.dev/ask';
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function norm(s){
-    return s.toLowerCase()
+    return String(s).toLowerCase()
       .replace(/[\u0640-\u0652]/g,'')
       .replace(/[إأآ]/g,'ا')
       .replace(/ة/g,'ه')
       .replace(/ى/g,'ي')
       .replace(/[^ء-ي0-9a-z ]/g,' ');
   }
-  var stopwords={'في':1,'من':1,'علي':1,'الي':1,'عن':1,'ما':1,'هو':1,'هي':1,'هل':1,'كيف':1,'كم':1,'متي':1,'اي':1,'بعد':1,'قبل':1,'لو':1,'عايز':1};
-  function collect(sel){
-    var out=[];
-    var nodes=document.querySelectorAll(sel);
+  var stopwords={'في':1,'من':1,'علي':1,'الي':1,'عن':1,'ما':1,'هو':1,'هي':1,'هل':1,'كيف':1,'كم':1,'متي':1,'اي':1,'بعد':1,'قبل':1,'لو':1,'عايز':1,'عاوز':1,'يا':1,'باشا':1,'يعني':1};
+  var items=[];
+  function collect(){
+    items=[];
+    var nodes=document.querySelectorAll('#news li, #reference li');
     for(var i=0;i<nodes.length;i++){
       var a=nodes[i].querySelector('a');
-      var t=nodes[i].innerText.replace(/المصدر الرسمي/g,'').trim();
-      if(t.length>10){ out.push({text:t, url:a?a.href:''}); }
+      var t=nodes[i].innerText.replace(/المصدر الرسمي/g,'').replace(/\s+/g,' ').trim();
+      if(t.length>10){ items.push({text:t, url:a?a.href:''}); }
     }
-    return out;
   }
-  var items=collect('#news li').concat(collect('#reference li'));
+  collect();
   function speak(text){
     if(!text || !('speechSynthesis' in window)){ return; }
     window.speechSynthesis.cancel();
@@ -189,7 +329,7 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
       }
       htmlOut+='</ul>';
     } else {
-      plain='ما لقيتش إجابة مباشرة في الأخبار والقوانين المسجلة دلوقتي. جرّب كلمات تانية زي: كسب العمل، قيمة مضافة، إقرارات، جمارك، مرتبات. أو اسألني في محادثة الكمبيوتر للتحقق من المصدر الرسمي.';
+      plain='ما لقيتش إجابة مباشرة في الأخبار والمرجع المسجلين دلوقتي. جرّب كلمات تانية زي: كسب العمل، قيمة مضافة، تأمينات، معايير المحاسبة، كتب دورية، مواعيد الإقرارات. أو افتح المرجع من التبويب فوق.';
       htmlOut='<strong>'+esc(plain)+'</strong>';
     }
     lastAnswer=plain;
@@ -204,7 +344,7 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
       try{
         statusBox.textContent='بفكر من السحابة...';
         var ctrl=new AbortController();
-        var timer=setTimeout(function(){ ctrl.abort(); },25000);
+        var timer=setTimeout(function(){ ctrl.abort(); },30000);
         var resp=await fetch(ASK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q}),signal:ctrl.signal});
         clearTimeout(timer);
         if(!resp.ok) throw new Error('cloud '+resp.status);
@@ -217,7 +357,7 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
         if(autoBox.checked){ speak(ans); }
         return;
       }catch(e){
-        statusBox.textContent='السحابة ما ردتش، بجاوب من الأخبار المسجلة...';
+        statusBox.textContent='السحابة ما ردتش، بجاوب من الأخبار والمرجع المسجلين...';
       }
     }
     localAsk();
@@ -228,10 +368,17 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
     if(lastAnswer){ speak(lastAnswer); }
     else if(items.length){ speak(items[0].text.slice(0,400)); }
   });
+  var chips=document.querySelectorAll('.chip');
+  for(var c=0;c<chips.length;c++){
+    chips[c].addEventListener('click', function(){
+      input.value=this.getAttribute('data-q')||this.innerText;
+      ask();
+    });
+  }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){
     micBtn.disabled=true;
-    micBtn.textContent='🎤 الصوت مش متاح في المتصفح ده';
+    micBtn.textContent='🎤 الصوت غير متاح';
     statusBox.textContent='الإدخال الصوتي بيشتغل في Chrome على أندرويد. هنا اكتب سؤالك.';
     return;
   }
@@ -254,6 +401,78 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
     if(statusBox.textContent==='بسمعك... اتكلم دلوقتي'){ statusBox.textContent=''; }
   };
 })();
+
+</script>
+<script>
+
+(function(){
+  var search=document.getElementById('search');
+  var info=document.getElementById('searchInfo');
+  var tabs=document.querySelectorAll('.tab');
+  var panes=document.querySelectorAll('.pane');
+  var nodes=document.querySelectorAll('#news li, #news p, #reference li, #reference p');
+  function norm(s){
+    return String(s).toLowerCase()
+      .replace(/[\u0640-\u0652]/g,'')
+      .replace(/[إأآ]/g,'ا')
+      .replace(/ة/g,'ه')
+      .replace(/ى/g,'ي')
+      .replace(/[^ء-ي0-9a-z ]/g,' ');
+  }
+  var cache=[];
+  for(var i=0;i<nodes.length;i++){ cache.push(norm(nodes[i].innerText||nodes[i].textContent)); }
+  for(var t=0;t<tabs.length;t++){
+    tabs[t].addEventListener('click', function(){
+      for(var a=0;a<tabs.length;a++){ tabs[a].classList.remove('active'); }
+      this.classList.add('active');
+      var name=this.getAttribute('data-tab');
+      for(var b=0;b<panes.length;b++){
+        panes[b].classList.toggle('active', panes[b].id===name);
+      }
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+  function apply(){
+    var q=norm(search.value).trim();
+    var cards=document.querySelectorAll('.news-card, .ref-card');
+    if(!q){
+      document.body.classList.remove('searching');
+      for(var i=0;i<nodes.length;i++){ nodes[i].classList.remove('hidden'); }
+      for(var c=0;c<cards.length;c++){ cards[c].classList.remove('hidden'); }
+      info.textContent='';
+      var details=document.querySelectorAll('.ref-card');
+      for(var d=0;d<details.length;d++){ details[d].open=(d===0); }
+      return;
+    }
+    var toks=q.split(/\s+/).filter(function(w){return w.length>0;});
+    document.body.classList.add('searching');
+    var count=0;
+    for(var i=0;i<nodes.length;i++){
+      var hay=cache[i]; var ok=true;
+      for(var k=0;k<toks.length;k++){ if(hay.indexOf(toks[k])<0){ ok=false; break; } }
+      nodes[i].classList.toggle('hidden', !ok);
+      if(ok){ count++; }
+    }
+    for(var c=0;c<cards.length;c++){
+      var visible=cards[c].querySelector('li:not(.hidden), p:not(.hidden)');
+      cards[c].classList.toggle('hidden', !visible);
+      if(visible && cards[c].tagName==='DETAILS'){ cards[c].open=true; }
+    }
+    for(var d=0;d<cards.length;d++){
+      if(cards[d].tagName==='DETAILS'){ cards[d].classList.toggle('hidden', cards[d].classList.contains('hidden')); }
+    }
+    info.textContent = count ? ('لقيت ' + count + ' نتيجة') : 'مافيش نتايج مطابقة. جرّب كلمة أقصر.';
+  }
+  search.addEventListener('input', apply);
+  apply();
+})();
+
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
 
 </script>
 </body>
