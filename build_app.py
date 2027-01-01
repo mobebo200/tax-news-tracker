@@ -6,6 +6,7 @@
     http://<IP-الجهاز>:8000/app/
 بعد تشغيل خادم بسيط في مجلد المشروع:
     python -m http.server 8000
+أو من الرابط المنشور على GitHub Pages.
 """
 import html
 import re
@@ -26,7 +27,10 @@ CODE_RE = re.compile(r"`([^`]+)`")
 def inline(text):
     s = html.escape(text, quote=False)
     s = LINK_RE.sub(r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
-    s = URL_RE.sub(lambda m: '<a href="{0}" target="_blank" rel="noopener">{0}</a>'.format(m.group(0)), s)
+    s = URL_RE.sub(
+        lambda m: '<a href="{0}" target="_blank" rel="noopener">المصدر الرسمي</a>'.format(m.group(0)),
+        s,
+    )
     s = BOLD_RE.sub(r"<strong>\1</strong>", s)
     s = CODE_RE.sub(r"<code>\1</code>", s)
     return s
@@ -75,26 +79,162 @@ body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#eef2f6;
 header{position:sticky;top:0;background:#0b3d5c;color:#fff;padding:14px 16px;z-index:10}
 header h1{font-size:20px;margin:0 0 4px}
 header p{margin:0;font-size:13px;opacity:.85}
-main{max-width:760px;margin:0 auto;padding:14px}
+main{max-width:760px;margin:14px auto 0;padding:14px}
 section{background:#fff;border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 h2{font-size:18px;color:#0b3d5c;margin:16px 0 8px}
 h3{font-size:16px;color:#0b5fa5;margin:14px 0 6px}
 h4{font-size:14px;margin:12px 0 4px}
 ul{margin:6px 0;padding-right:20px}
-li{margin:6px 0;line-height:1.7;font-size:15px}
+li{margin:8px 0;line-height:1.8;font-size:16px}
 p{line-height:1.8;font-size:15px}
-a{color:#0b5fa5;word-break:break-all}
+a{color:#0b5fa5}
 code{background:#eef2f6;border-radius:4px;padding:1px 5px;font-size:13px}
 hr{border:none;border-top:1px solid #d7e0e8;margin:14px 0}
+details summary{cursor:pointer;font-size:16px;font-weight:bold;color:#0b3d5c}
+.assistant{border:2px solid #0b5fa5}
+.assistant input[type=text]{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9c9d6;border-radius:10px;font-size:16px;margin:8px 0}
+.assistant button{border:none;border-radius:10px;padding:11px 14px;font-size:16px;margin:4px 0 4px 6px;cursor:pointer}
+#micBtn{background:#0b5fa5;color:#fff}
+#askBtn{background:#12805c;color:#fff}
+#speakBtn{background:#eef2f6;color:#0b3d5c;border:1px solid #b9c9d6}
+#status{color:#6b7a89;font-size:13px;min-height:18px}
+#answer{background:#f7fafc;border-radius:10px;padding:10px 12px;margin-top:10px}
+#answer:empty{display:none}
 footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
+"""
+
+ASSISTANT_JS = """
+(function(){
+  var input=document.getElementById('q');
+  var askBtn=document.getElementById('askBtn');
+  var micBtn=document.getElementById('micBtn');
+  var speakBtn=document.getElementById('speakBtn');
+  var autoBox=document.getElementById('autoSpeak');
+  var answerBox=document.getElementById('answer');
+  var statusBox=document.getElementById('status');
+  var lastAnswer='';
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function norm(s){
+    return s.toLowerCase()
+      .replace(/[\\u0640-\\u0652]/g,'')
+      .replace(/[إأآ]/g,'ا')
+      .replace(/ة/g,'ه')
+      .replace(/ى/g,'ي')
+      .replace(/[^ء-ي0-9a-z ]/g,' ');
+  }
+  var stopwords={'في':1,'من':1,'علي':1,'الي':1,'عن':1,'ما':1,'هو':1,'هي':1,'هل':1,'كيف':1,'كم':1,'متي':1,'اي':1,'بعد':1,'قبل':1,'لو':1,'عايز':1};
+  function collect(sel){
+    var out=[];
+    var nodes=document.querySelectorAll(sel);
+    for(var i=0;i<nodes.length;i++){
+      var a=nodes[i].querySelector('a');
+      var t=nodes[i].innerText.replace(/المصدر الرسمي/g,'').trim();
+      if(t.length>10){ out.push({text:t, url:a?a.href:''}); }
+    }
+    return out;
+  }
+  var items=collect('#news li').concat(collect('#reference li'));
+  function speak(text){
+    if(!text || !('speechSynthesis' in window)){ return; }
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='ar-EG'; u.rate=0.95;
+    var voices=window.speechSynthesis.getVoices();
+    for(var i=0;i<voices.length;i++){
+      if(voices[i].lang && voices[i].lang.indexOf('ar')===0){ u.voice=voices[i]; break; }
+    }
+    window.speechSynthesis.speak(u);
+  }
+  if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); }
+  function ask(){
+    var q=input.value.trim();
+    if(!q){ statusBox.textContent='اكتب سؤالك الأول أو دوس الميكروفون واسأل بصوتك.'; return; }
+    var seen={}; var toks=[];
+    var parts=norm(q).split(/\\s+/);
+    for(var i=0;i<parts.length;i++){
+      var w=parts[i];
+      if(w.length>1 && !stopwords[w] && !seen[w]){ seen[w]=1; toks.push(w); }
+    }
+    var scored=[];
+    for(var j=0;j<items.length;j++){
+      var hay=norm(items[j].text); var score=0;
+      for(var k=0;k<toks.length;k++){ if(hay.indexOf(toks[k])>=0){ score++; } }
+      if(score>0){ scored.push({item:items[j], score:score}); }
+    }
+    scored.sort(function(a,b){ return b.score-a.score; });
+    var top=scored.slice(0,3);
+    var htmlOut=''; var plain='';
+    if(top.length){
+      plain='لقيت لك كده: ';
+      htmlOut='<strong>لقيت لك:</strong><ul>';
+      for(var n=0;n<top.length;n++){
+        var it=top[n].item;
+        htmlOut+='<li>'+esc(it.text)+(it.url?' <a href="'+it.url+'" target="_blank" rel="noopener">المصدر الرسمي</a>':'')+'</li>';
+        plain+=it.text.slice(0,300)+' ';
+      }
+      htmlOut+='</ul>';
+    } else {
+      plain='ما لقيتش إجابة مباشرة في الأخبار والقوانين المسجلة دلوقتي. جرّب كلمات تانية زي: كسب العمل، قيمة مضافة، إقرارات، جمارك، مرتبات. أو اسألني في محادثة الكمبيوتر للتحقق من المصدر الرسمي.';
+      htmlOut='<strong>'+esc(plain)+'</strong>';
+    }
+    lastAnswer=plain;
+    answerBox.innerHTML=htmlOut;
+    statusBox.textContent='';
+    if(autoBox.checked){ speak(plain); }
+  }
+  askBtn.addEventListener('click', ask);
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ ask(); } });
+  speakBtn.addEventListener('click', function(){
+    if(lastAnswer){ speak(lastAnswer); }
+    else if(items.length){ speak(items[0].text.slice(0,400)); }
+  });
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    micBtn.disabled=true;
+    micBtn.textContent='🎤 الصوت مش متاح في المتصفح ده';
+    statusBox.textContent='الإدخال الصوتي بيشتغل في Chrome على أندرويد. هنا اكتب سؤالك.';
+    return;
+  }
+  var rec=new SR();
+  rec.lang='ar-EG'; rec.interimResults=false; rec.maxAlternatives=1;
+  micBtn.addEventListener('click', function(){
+    statusBox.textContent='بسمعك... اتكلم دلوقتي';
+    try{ rec.start(); }catch(e){ statusBox.textContent='المايك شغال بالفعل، استنى ثواني وجرّب تاني.'; }
+  });
+  rec.onresult=function(ev){
+    var txt=ev.results[0][0].transcript;
+    input.value=txt;
+    statusBox.textContent='سمعتك: '+txt;
+    ask();
+  };
+  rec.onerror=function(ev){
+    statusBox.textContent='الصوت ما اتسمعش كويس (أو الإذن مرفوض). جرّب تاني في مكان هادي، أو اكتب سؤالك.';
+  };
+  rec.onend=function(){
+    if(statusBox.textContent==='بسمعك... اتكلم دلوقتي'){ statusBox.textContent=''; }
+  };
+})();
+"""
+
+PANEL = """
+<section class="assistant">
+<h2>🎧 مساعدك الشخصي — اسأل واسمع</h2>
+<button id="micBtn" type="button">🎤 اسأل بصوتك</button>
+<button id="speakBtn" type="button">🔊 اسمع الإجابة</button>
+<input id="q" type="text" placeholder="اسأل عن أي حاجة في الضرائب أو المحاسبة... مثال: كسب العمل">
+<button id="askBtn" type="button">اسأل</button>
+<label><input id="autoSpeak" type="checkbox" checked> نطق الإجابة بصوت</label>
+<div id="status"></div>
+<div id="answer"></div>
+</section>
 """
 
 
 def main():
     updated = datetime.now().strftime("%Y-%m-%d %H:%M")
-    digest_html = md_to_html(DIGEST.read_text(encoding="utf-8"))
-    reference_html = md_to_html(REFERENCE.read_text(encoding="utf-8"))
-    page = """<!DOCTYPE html>
+    digest_html = md_to_html(re.sub(r"^\s*# [^\n]*\n", "", DIGEST.read_text(encoding="utf-8"), count=1))
+    reference_html = md_to_html(re.sub(r"^\s*# [^\n]*\n", "", REFERENCE.read_text(encoding="utf-8"), count=1))
+    head = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -106,22 +246,24 @@ def main():
 <body>
 <header>
 <h1>أخبار الضرائب والمحاسبة 🇪🇬</h1>
-<p>آخر تحديث للصفحة: {updated} — المصادر: مصلحة الضرائب ووزارة المالية</p>
+<p>آخر تحديث: {updated} — دوس «المصدر الرسمي» تحت أي خبر للتأكيد بس</p>
 </header>
 <main>
-<section>
+{panel}
+<section id="news">
 <h2>آخر الأخبار</h2>
 {digest}
 </section>
-<section>
-<h2>المرجع والقوانين السارية</h2>
+<section id="reference">
+<details>
+<summary>المرجع والقوانين السارية — للتوسع عند الحاجة</summary>
 {reference}
+</details>
 </section>
-<footer>النص الملزم لأي قانون هو المنشور في الجريدة الرسمية — هذه الصفحة للمتابعة والتنبيه.</footer>
+<footer>الخبر من المصادر الرسمية — والنص الملزم لأي قانون هو المنشور في الجريدة الرسمية.</footer>
 </main>
-</body>
-</html>
-""".format(css=CSS, updated=updated, digest=digest_html, reference=reference_html)
+""".format(css=CSS, updated=updated, panel=PANEL, digest=digest_html, reference=reference_html)
+    page = head + "<script>\n" + ASSISTANT_JS + "\n</script>\n</body>\n</html>\n"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     print("generated:", OUT, len(page.encode("utf-8")), "bytes")

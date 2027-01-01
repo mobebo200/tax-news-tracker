@@ -10,63 +10,84 @@ body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#eef2f6;
 header{position:sticky;top:0;background:#0b3d5c;color:#fff;padding:14px 16px;z-index:10}
 header h1{font-size:20px;margin:0 0 4px}
 header p{margin:0;font-size:13px;opacity:.85}
-main{max-width:760px;margin:0 auto;padding:14px}
+main{max-width:760px;margin:14px auto 0;padding:14px}
 section{background:#fff;border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 h2{font-size:18px;color:#0b3d5c;margin:16px 0 8px}
 h3{font-size:16px;color:#0b5fa5;margin:14px 0 6px}
 h4{font-size:14px;margin:12px 0 4px}
 ul{margin:6px 0;padding-right:20px}
-li{margin:6px 0;line-height:1.7;font-size:15px}
+li{margin:8px 0;line-height:1.8;font-size:16px}
 p{line-height:1.8;font-size:15px}
-a{color:#0b5fa5;word-break:break-all}
+a{color:#0b5fa5}
 code{background:#eef2f6;border-radius:4px;padding:1px 5px;font-size:13px}
 hr{border:none;border-top:1px solid #d7e0e8;margin:14px 0}
+details summary{cursor:pointer;font-size:16px;font-weight:bold;color:#0b3d5c}
+.assistant{border:2px solid #0b5fa5}
+.assistant input[type=text]{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9c9d6;border-radius:10px;font-size:16px;margin:8px 0}
+.assistant button{border:none;border-radius:10px;padding:11px 14px;font-size:16px;margin:4px 0 4px 6px;cursor:pointer}
+#micBtn{background:#0b5fa5;color:#fff}
+#askBtn{background:#12805c;color:#fff}
+#speakBtn{background:#eef2f6;color:#0b3d5c;border:1px solid #b9c9d6}
+#status{color:#6b7a89;font-size:13px;min-height:18px}
+#answer{background:#f7fafc;border-radius:10px;padding:10px 12px;margin-top:10px}
+#answer:empty{display:none}
 footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
 </style>
 </head>
 <body>
 <header>
 <h1>أخبار الضرائب والمحاسبة 🇪🇬</h1>
-<p>آخر تحديث للصفحة: 2027-01-01 20:36 — المصادر: مصلحة الضرائب ووزارة المالية</p>
+<p>آخر تحديث: 2027-01-01 20:49 — دوس «المصدر الرسمي» تحت أي خبر للتأكيد بس</p>
 </header>
 <main>
-<section>
+
+<section class="assistant">
+<h2>🎧 مساعدك الشخصي — اسأل واسمع</h2>
+<button id="micBtn" type="button">🎤 اسأل بصوتك</button>
+<button id="speakBtn" type="button">🔊 اسمع الإجابة</button>
+<input id="q" type="text" placeholder="اسأل عن أي حاجة في الضرائب أو المحاسبة... مثال: كسب العمل">
+<button id="askBtn" type="button">اسأل</button>
+<label><input id="autoSpeak" type="checkbox" checked> نطق الإجابة بصوت</label>
+<div id="status"></div>
+<div id="answer"></div>
+</section>
+
+<section id="news">
 <h2>آخر الأخبار</h2>
-<h2>سجل أخبار الضرائب وكسب العمل والمحاسبة</h2>
-<p>سجل تراكمي بالمستجدات الأساسية من المصادر الرسمية. كل فحص (كل 3 أيام) يضيف قسمًا جديدًا بالتاريخ ولا يكرر عناصر مسجلة من قبل. المرجع والقوانين في <code>TAX_REFERENCE.md</code> بجذر المشروع.</p>
+<p>آخر المستجدات من المصادر الرسمية — الروابط للتأكيد فقط.</p>
 <h3>2027-01-01 — أول فحص (مصلحة الضرائب + وزارة المالية)</h3>
 <h4>مواعيد إقرارات</h4>
 <ul>
-<li>بدء موسم تقديم الإقرارات الضريبية عن عام 2026: الأفراد حتى 31 مارس، والشركات حتى 30 أبريل. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/bd-mwsm-tqdym-alaqrarat-aldrybyt-n-am-2026-fy-alawl-mn-ynayr-alqadm-wystmr-hty-31-mars" target="_blank" rel="noopener">https://eta.gov.eg/ar/news/bd-mwsm-tqdym-alaqrarat-aldrybyt-n-am-2026-fy-alawl-mn-ynayr-alqadm-wystmr-hty-31-mars</a></li>
-<li>مد فترة تقديم إقرارات الضريبة العقارية بكل الحوافز والتسهيلات حتى 31 مارس 2027. المصدر: وزارة المالية <a href="https://mof.gov.eg/ar/media/ministry-news/news-128" target="_blank" rel="noopener">https://mof.gov.eg/ar/media/ministry-news/news-128</a></li>
+<li>بدء موسم تقديم الإقرارات الضريبية عن عام 2026: الأفراد حتى 31 مارس، والشركات حتى 30 أبريل. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/bd-mwsm-tqdym-alaqrarat-aldrybyt-n-am-2026-fy-alawl-mn-ynayr-alqadm-wystmr-hty-31-mars" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>مد فترة تقديم إقرارات الضريبة العقارية بكل الحوافز والتسهيلات حتى 31 مارس 2027. المصدر: وزارة المالية <a href="https://mof.gov.eg/ar/media/ministry-news/news-128" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 </ul>
 <h4>تشريع وقرارات</h4>
 <ul>
-<li>بعد موافقة «النواب» على تعديلات قانون الجمارك: تنفيذ تسهيلات جمركية جديدة. يُتحقق من النص المنشور في الجريدة الرسمية وتاريخ العمل به. المصدر: وزارة المالية <a href="https://mof.gov.eg/ar/media/ministry-news/news-126" target="_blank" rel="noopener">https://mof.gov.eg/ar/media/ministry-news/news-126</a></li>
-<li>31 ديسمبر 2026 هو آخر موعد لاستقبال الطلبات الجديدة بشرط وجود نزاع قائم أمام المحاكم أو لجان الطعن لم يُفصل فيه. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/31-dysmbr-2026-hw-akhr-mwd-lastqbal-altlbat-aljdydt-bshrt-wjwd-nza-qaym-amam-almhakm-aw-ljan" target="_blank" rel="noopener">https://eta.gov.eg/ar/news/31-dysmbr-2026-hw-akhr-mwd-lastqbal-altlbat-aljdydt-bshrt-wjwd-nza-qaym-amam-almhakm-aw-ljan</a></li>
-<li>طرح وثيقة السياسات الضريبية للنقاش في الربع الأول من 2027. المصدر: وزارة المالية <a href="https://mof.gov.eg/ar/media/press-releases/news-124" target="_blank" rel="noopener">https://mof.gov.eg/ar/media/press-releases/news-124</a></li>
+<li>بعد موافقة «النواب» على تعديلات قانون الجمارك: تنفيذ تسهيلات جمركية جديدة. يُتحقق من النص المنشور في الجريدة الرسمية وتاريخ العمل به. المصدر: وزارة المالية <a href="https://mof.gov.eg/ar/media/ministry-news/news-126" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>31 ديسمبر 2026 هو آخر موعد لاستقبال الطلبات الجديدة بشرط وجود نزاع قائم أمام المحاكم أو لجان الطعن لم يُفصل فيه. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/31-dysmbr-2026-hw-akhr-mwd-lastqbal-altlbat-aljdydt-bshrt-wjwd-nza-qaym-amam-almhakm-aw-ljan" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>طرح وثيقة السياسات الضريبية للنقاش في الربع الأول من 2027. المصدر: وزارة المالية <a href="https://mof.gov.eg/ar/media/press-releases/news-124" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 </ul>
 <h4>منظومات وتعليمات</h4>
 <ul>
-<li>دليل إرشادي على الموقع الإلكتروني للمصلحة يتضمن الأسئلة والأجوبة الشائعة والأمثلة العملية. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/wfrna-dlylana-arshadyana-ytdmn-alasylt-walajwbt-alshayt-walamthlt-almlyt-ly-almwq-alalktrwny" target="_blank" rel="noopener">https://eta.gov.eg/ar/news/wfrna-dlylana-arshadyana-ytdmn-alasylt-walajwbt-alshayt-walamthlt-almlyt-ly-almwq-alalktrwny</a></li>
-<li>منصة المشورة الضريبية تتيح مشاركة مجتمع الأعمال في مناقشة مشروعات القوانين والتعليمات والقرارات الضريبية (26 نوفمبر 2026). المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/mnst-almshwrt-aldrybyt-ttyh-msharkt-mjtm-alamal-fy-mnaqsht-mshrwat-alqwanyn-waltlymat" target="_blank" rel="noopener">https://eta.gov.eg/ar/news/mnst-almshwrt-aldrybyt-ttyh-msharkt-mjtm-alamal-fy-mnaqsht-mshrwat-alqwanyn-waltlymat</a></li>
-<li>التحول الرقمي والتسهيلات الضريبية مساران متكاملان لتطوير الإدارة الضريبية وتعزيز الثقة مع مجتمع الأعمال. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/althwl-alrqmy-waltshylat-aldrybyt-msaran-mtkamlan-lttwyr-aladart-aldrybyt-wtzyz-althqt-m-mjtm" target="_blank" rel="noopener">https://eta.gov.eg/ar/news/althwl-alrqmy-waltshylat-aldrybyt-msaran-mtkamlan-lttwyr-aladart-aldrybyt-wtzyz-althqt-m-mjtm</a></li>
+<li>دليل إرشادي على الموقع الإلكتروني للمصلحة يتضمن الأسئلة والأجوبة الشائعة والأمثلة العملية. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/wfrna-dlylana-arshadyana-ytdmn-alasylt-walajwbt-alshayt-walamthlt-almlyt-ly-almwq-alalktrwny" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>منصة المشورة الضريبية تتيح مشاركة مجتمع الأعمال في مناقشة مشروعات القوانين والتعليمات والقرارات الضريبية (26 نوفمبر 2026). المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/mnst-almshwrt-aldrybyt-ttyh-msharkt-mjtm-alamal-fy-mnaqsht-mshrwat-alqwanyn-waltlymat" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>التحول الرقمي والتسهيلات الضريبية مساران متكاملان لتطوير الإدارة الضريبية وتعزيز الثقة مع مجتمع الأعمال. المصدر: مصلحة الضرائب <a href="https://eta.gov.eg/ar/news/althwl-alrqmy-waltshylat-aldrybyt-msaran-mtkamlan-lttwyr-aladart-aldrybyt-wtzyz-althqt-m-mjtm" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 </ul>
 </section>
-<section>
-<h2>المرجع والقوانين السارية</h2>
-<h2>مرجع الضرائب وكسب العمل والمحاسبة — VAT Pro</h2>
+<section id="reference">
+<details>
+<summary>المرجع والقوانين السارية — للتوسع عند الحاجة</summary>
 <p>آخر تحقق من المصادر الرسمية: <strong>2027-01-01</strong></p>
 <p>هذا الملف خريطة مصادر وقوانين للمتابعة اليومية. النص الملزم الوحيد لأي قانون أو قرار هو المنشور في <strong>الجريدة الرسمية (الوقائع المصرية)</strong>؛ أخبار المواقع الرسمية للتنبيه وسرعة العلم بالخبر. لا يُعتمد أي تعديل في نسب أو شرائح إلا من النص الرسمي المنشور وبعد مراجعته محاسبيًا.</p>
 <h3>المصادر الرسمية للمتابعة</h3>
 <ul>
-<li><strong>مصلحة الضرائب المصرية (ETA)</strong> — الأخبار والمستجدات: <a href="https://eta.gov.eg/ar/news" target="_blank" rel="noopener">https://eta.gov.eg/ar/news</a></li>
-<li>إقرارات المرتبات والأجور (كسب العمل): نماذج إقرارات المرتبات <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-almrtbat" target="_blank" rel="noopener">https://eta.gov.eg/ar/content/nmadhj-aqrarat-almrtbat</a> — وخدمات الاستعلام لمنظومة توحيد معايير احتساب ضريبة المرتبات والأجور <a href="https://eta.gov.eg/ar/uptcp-inq" target="_blank" rel="noopener">https://eta.gov.eg/ar/uptcp-inq</a></li>
-<li>نماذج إقرارات الخصم والتحصيل تحت الحساب: <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-alkhsm-walthsyl" target="_blank" rel="noopener">https://eta.gov.eg/ar/content/nmadhj-aqrarat-alkhsm-walthsyl</a></li>
-<li>نماذج إقرارات القيمة المضافة: <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-alqymt-almdaft" target="_blank" rel="noopener">https://eta.gov.eg/ar/content/nmadhj-aqrarat-alqymt-almdaft</a></li>
-<li>الندوات الضريبية (أونلاين): <a href="https://www.eta.gov.eg/ar/online-meeting" target="_blank" rel="noopener">https://www.eta.gov.eg/ar/online-meeting</a></li>
+<li><strong>مصلحة الضرائب المصرية (ETA)</strong> — الأخبار والمستجدات: <a href="https://eta.gov.eg/ar/news" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>إقرارات المرتبات والأجور (كسب العمل): نماذج إقرارات المرتبات <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-almrtbat" target="_blank" rel="noopener">المصدر الرسمي</a> — وخدمات الاستعلام لمنظومة توحيد معايير احتساب ضريبة المرتبات والأجور <a href="https://eta.gov.eg/ar/uptcp-inq" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>نماذج إقرارات الخصم والتحصيل تحت الحساب: <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-alkhsm-walthsyl" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>نماذج إقرارات القيمة المضافة: <a href="https://eta.gov.eg/ar/content/nmadhj-aqrarat-alqymt-almdaft" target="_blank" rel="noopener">المصدر الرسمي</a></li>
+<li>الندوات الضريبية (أونلاين): <a href="https://www.eta.gov.eg/ar/online-meeting" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li>منصة المشورة الضريبية لمناقشة مشروعات القوانين والتعليمات والقرارات: تُتابَع عبر أخبار المصلحة.</li>
-<li><strong>وزارة المالية</strong> — أخبار الوزارة: <a href="https://mof.gov.eg/ar/media/ministry-news" target="_blank" rel="noopener">https://mof.gov.eg/ar/media/ministry-news</a> — والتصريحات الصحفية: <a href="https://mof.gov.eg/ar/media/press-releases" target="_blank" rel="noopener">https://mof.gov.eg/ar/media/press-releases</a></li>
+<li><strong>وزارة المالية</strong> — أخبار الوزارة: <a href="https://mof.gov.eg/ar/media/ministry-news" target="_blank" rel="noopener">المصدر الرسمي</a> — والتصريحات الصحفية: <a href="https://mof.gov.eg/ar/media/press-releases" target="_blank" rel="noopener">المصدر الرسمي</a></li>
 <li><strong>الجريدة الرسمية (الوقائع المصرية)</strong> — النص الرسمي الملزم لأي قانون أو قرار يُنشر.</li>
 <li><strong>الهيئة القومية للتأمين الاجتماعي</strong> — اشتراكات التأمينات على المرتبات والأجور (تُحسب بجانب ضريبة كسب العمل عند تقدير تكلفة الأجور).</li>
 <li><strong>معايير المحاسبة المصرية</strong> — قرارات النشر والتعديل الصادرة رسميًا (وزارة المالية / الهيئة العامة للرقابة المالية حسب نوع الجهة الخاضعة)؛ تُتابَع من نفس مصادر وزارة المالية والهيئة.</li>
@@ -91,8 +112,123 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
 </ul>
 <h3>الفحص التلقائي</h3>
 <p>يوجد فحص تلقائي مجدول في OpenCode كل 3 أيام يراجع المصادر الرسمية أعلاه، ويضيف الجديد فقط إلى <code>data/tax_news_digest.md</code>، ويحدّث صفحة التليفون (<code>app/index.html</code>) عبر <code>build_app.py</code>، ويلخص لك ما يستحق الانتباه. تفاصيل الجدولة في أداة <code>automation.list</code> داخل OpenCode.</p>
+</details>
 </section>
-<footer>النص الملزم لأي قانون هو المنشور في الجريدة الرسمية — هذه الصفحة للمتابعة والتنبيه.</footer>
+<footer>الخبر من المصادر الرسمية — والنص الملزم لأي قانون هو المنشور في الجريدة الرسمية.</footer>
 </main>
+<script>
+
+(function(){
+  var input=document.getElementById('q');
+  var askBtn=document.getElementById('askBtn');
+  var micBtn=document.getElementById('micBtn');
+  var speakBtn=document.getElementById('speakBtn');
+  var autoBox=document.getElementById('autoSpeak');
+  var answerBox=document.getElementById('answer');
+  var statusBox=document.getElementById('status');
+  var lastAnswer='';
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function norm(s){
+    return s.toLowerCase()
+      .replace(/[\u0640-\u0652]/g,'')
+      .replace(/[إأآ]/g,'ا')
+      .replace(/ة/g,'ه')
+      .replace(/ى/g,'ي')
+      .replace(/[^ء-ي0-9a-z ]/g,' ');
+  }
+  var stopwords={'في':1,'من':1,'علي':1,'الي':1,'عن':1,'ما':1,'هو':1,'هي':1,'هل':1,'كيف':1,'كم':1,'متي':1,'اي':1,'بعد':1,'قبل':1,'لو':1,'عايز':1};
+  function collect(sel){
+    var out=[];
+    var nodes=document.querySelectorAll(sel);
+    for(var i=0;i<nodes.length;i++){
+      var a=nodes[i].querySelector('a');
+      var t=nodes[i].innerText.replace(/المصدر الرسمي/g,'').trim();
+      if(t.length>10){ out.push({text:t, url:a?a.href:''}); }
+    }
+    return out;
+  }
+  var items=collect('#news li').concat(collect('#reference li'));
+  function speak(text){
+    if(!text || !('speechSynthesis' in window)){ return; }
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='ar-EG'; u.rate=0.95;
+    var voices=window.speechSynthesis.getVoices();
+    for(var i=0;i<voices.length;i++){
+      if(voices[i].lang && voices[i].lang.indexOf('ar')===0){ u.voice=voices[i]; break; }
+    }
+    window.speechSynthesis.speak(u);
+  }
+  if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); }
+  function ask(){
+    var q=input.value.trim();
+    if(!q){ statusBox.textContent='اكتب سؤالك الأول أو دوس الميكروفون واسأل بصوتك.'; return; }
+    var seen={}; var toks=[];
+    var parts=norm(q).split(/\s+/);
+    for(var i=0;i<parts.length;i++){
+      var w=parts[i];
+      if(w.length>1 && !stopwords[w] && !seen[w]){ seen[w]=1; toks.push(w); }
+    }
+    var scored=[];
+    for(var j=0;j<items.length;j++){
+      var hay=norm(items[j].text); var score=0;
+      for(var k=0;k<toks.length;k++){ if(hay.indexOf(toks[k])>=0){ score++; } }
+      if(score>0){ scored.push({item:items[j], score:score}); }
+    }
+    scored.sort(function(a,b){ return b.score-a.score; });
+    var top=scored.slice(0,3);
+    var htmlOut=''; var plain='';
+    if(top.length){
+      plain='لقيت لك كده: ';
+      htmlOut='<strong>لقيت لك:</strong><ul>';
+      for(var n=0;n<top.length;n++){
+        var it=top[n].item;
+        htmlOut+='<li>'+esc(it.text)+(it.url?' <a href="'+it.url+'" target="_blank" rel="noopener">المصدر الرسمي</a>':'')+'</li>';
+        plain+=it.text.slice(0,300)+' ';
+      }
+      htmlOut+='</ul>';
+    } else {
+      plain='ما لقيتش إجابة مباشرة في الأخبار والقوانين المسجلة دلوقتي. جرّب كلمات تانية زي: كسب العمل، قيمة مضافة، إقرارات، جمارك، مرتبات. أو اسألني في محادثة الكمبيوتر للتحقق من المصدر الرسمي.';
+      htmlOut='<strong>'+esc(plain)+'</strong>';
+    }
+    lastAnswer=plain;
+    answerBox.innerHTML=htmlOut;
+    statusBox.textContent='';
+    if(autoBox.checked){ speak(plain); }
+  }
+  askBtn.addEventListener('click', ask);
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ ask(); } });
+  speakBtn.addEventListener('click', function(){
+    if(lastAnswer){ speak(lastAnswer); }
+    else if(items.length){ speak(items[0].text.slice(0,400)); }
+  });
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    micBtn.disabled=true;
+    micBtn.textContent='🎤 الصوت مش متاح في المتصفح ده';
+    statusBox.textContent='الإدخال الصوتي بيشتغل في Chrome على أندرويد. هنا اكتب سؤالك.';
+    return;
+  }
+  var rec=new SR();
+  rec.lang='ar-EG'; rec.interimResults=false; rec.maxAlternatives=1;
+  micBtn.addEventListener('click', function(){
+    statusBox.textContent='بسمعك... اتكلم دلوقتي';
+    try{ rec.start(); }catch(e){ statusBox.textContent='المايك شغال بالفعل، استنى ثواني وجرّب تاني.'; }
+  });
+  rec.onresult=function(ev){
+    var txt=ev.results[0][0].transcript;
+    input.value=txt;
+    statusBox.textContent='سمعتك: '+txt;
+    ask();
+  };
+  rec.onerror=function(ev){
+    statusBox.textContent='الصوت ما اتسمعش كويس (أو الإذن مرفوض). جرّب تاني في مكان هادي، أو اكتب سؤالك.';
+  };
+  rec.onend=function(){
+    if(statusBox.textContent==='بسمعك... اتكلم دلوقتي'){ statusBox.textContent=''; }
+  };
+})();
+
+</script>
 </body>
 </html>
