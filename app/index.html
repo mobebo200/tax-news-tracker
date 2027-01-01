@@ -37,7 +37,7 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
 <body>
 <header>
 <h1>أخبار الضرائب والمحاسبة 🇪🇬</h1>
-<p>آخر تحديث: 2027-01-01 20:49 — دوس «المصدر الرسمي» تحت أي خبر للتأكيد بس</p>
+<p>آخر تحديث: 2027-01-01 21:00 — دوس «المصدر الرسمي» تحت أي خبر للتأكيد بس</p>
 </header>
 <main>
 
@@ -127,6 +127,7 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
   var answerBox=document.getElementById('answer');
   var statusBox=document.getElementById('status');
   var lastAnswer='';
+  var ASK_ENDPOINT=""; // يُضبط برابط الـ Worker السحابي بعد نشره
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function norm(s){
     return s.toLowerCase()
@@ -160,7 +161,7 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
     window.speechSynthesis.speak(u);
   }
   if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); }
-  function ask(){
+  function localAsk(){
     var q=input.value.trim();
     if(!q){ statusBox.textContent='اكتب سؤالك الأول أو دوس الميكروفون واسأل بصوتك.'; return; }
     var seen={}; var toks=[];
@@ -195,6 +196,31 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 0 18px}
     answerBox.innerHTML=htmlOut;
     statusBox.textContent='';
     if(autoBox.checked){ speak(plain); }
+  }
+  async function ask(){
+    var q=input.value.trim();
+    if(!q){ statusBox.textContent='اكتب سؤالك الأول أو دوس الميكروفون واسأل بصوتك.'; return; }
+    if(ASK_ENDPOINT){
+      try{
+        statusBox.textContent='بفكر من السحابة...';
+        var ctrl=new AbortController();
+        var timer=setTimeout(function(){ ctrl.abort(); },25000);
+        var resp=await fetch(ASK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q}),signal:ctrl.signal});
+        clearTimeout(timer);
+        if(!resp.ok) throw new Error('cloud '+resp.status);
+        var data=await resp.json();
+        var ans=(data.answer||'').trim();
+        if(!ans) throw new Error('empty');
+        lastAnswer=ans;
+        answerBox.innerHTML='<strong>مساعدك السحابي:</strong><p>'+esc(ans).replace(/\n/g,'<br>')+'</p>';
+        statusBox.textContent='';
+        if(autoBox.checked){ speak(ans); }
+        return;
+      }catch(e){
+        statusBox.textContent='السحابة ما ردتش، بجاوب من الأخبار المسجلة...';
+      }
+    }
+    localAsk();
   }
   askBtn.addEventListener('click', ask);
   input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ ask(); } });
