@@ -27,7 +27,9 @@ npx -y wrangler@4 deploy --config cloudflare/wrangler.toml
 ```
 
 - مفتاح `GEMINI_API_KEY` متسجل كـ secret على Cloudflare.
+- اختياري: `GROQ_API_KEY` (مجاني من https://console.groq.com/keys) بديل سريع لما Gemini يزحم: `npx -y wrangler@4 secret put GROQ_API_KEY --config cloudflare/wrangler.toml`.
 - الموديل في `cloudflare/wrangler.toml` (`MODEL`).
+- لو كل المزوّدين مشغولين، الصفحة بتعرض أقرب 3 نقط من المرجع مع رابط المصدر.
 - الموقع و `/ask` على نفس الـ Worker، فالـ Worker بيبني السياق من `context.js` المولّد محليًا (مفيش اعتماد على GitHub).
 
 ## تطبيق الأندرويد

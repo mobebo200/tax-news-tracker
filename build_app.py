@@ -215,10 +215,35 @@ ASSISTANT_JS = r"""
     window.speechSynthesis.speak(u);
   }
   if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); }
-  function cloudFailed(){
+  function localHints(q){
+    var qt=norm(q||'').split(/\s+/).filter(function(w){ return w.length>2 && !stopwords[w]; });
+    if(!qt.length){ return []; }
+    var scored=[];
+    for(var i=0;i<items.length;i++){
+      var hay=norm(items[i].text);
+      var hits=0;
+      for(var k=0;k<qt.length;k++){ if(hay.indexOf(qt[k])>=0){ hits++; } }
+      var need=Math.min(2,qt.length);
+      if(hits>=need){ scored.push({item:items[i], score:hits}); }
+    }
+    scored.sort(function(a,b){ return b.score-a.score; });
+    return scored.slice(0,3);
+  }
+  function cloudFailed(q){
     var msg='المساعد السحابي مش رد دلوقتي (غالبًا مزحوم). استنى ثواني وابعت سؤالك تاني.';
     lastAnswer=msg;
-    answerBox.innerHTML='<strong>'+esc(msg)+'</strong>';
+    var hints=localHints(q);
+    var html='<strong>'+esc(msg)+'</strong>';
+    if(hints.length){
+      html+='<p>أقرب حاجة موجودة في المرجع:</p><ul>';
+      for(var i=0;i<hints.length;i++){
+        var h=hints[i].item;
+        var t=h.text.length>260 ? h.text.slice(0,260)+'…' : h.text;
+        html+='<li>'+esc(t)+(h.url?' <a href="'+esc(h.url)+'" target="_blank" rel="noopener">المصدر</a>':'')+'</li>';
+      }
+      html+='</ul>';
+    }
+    answerBox.innerHTML=html;
     statusBox.textContent='';
     if(autoBox.checked){ speak(msg); }
   }
@@ -246,7 +271,7 @@ ASSISTANT_JS = r"""
         // السحابة مشغولة/مش متاحة
       }
     }
-    cloudFailed();
+    cloudFailed(q);
   }
   askBtn.addEventListener('click', ask);
   input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ ask(); } });
