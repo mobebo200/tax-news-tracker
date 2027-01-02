@@ -151,7 +151,8 @@ async function tryGroq(env, system, q, deadline, errs) {
           model,
           messages: [{ role: "system", content: system }, { role: "user", content: q }],
           temperature: 0.2,
-          max_tokens: 2500,
+          max_tokens: 3000,
+          reasoning_effort: "low",
         }),
         signal: AbortSignal.timeout(timeoutMs(deadline, 15000)),
       });
@@ -184,16 +185,16 @@ async function ask(req, env) {
   const today = new Date().toISOString().slice(0, 10);
   const errs = [];
 
-  // Gemini أولًا (أقوى في العربي) بسياق كامل تقريبًا
+  // Groq أولًا: سريع وثابت (فري تير Gemini حصته اليومية 20 سؤال)
+  if (env.GROQ_API_KEY) {
+    const system = systemPrompt(today, contextText(q, 6000));
+    const res = await tryGroq(env, system, q, deadline - 14000, errs);
+    if (res) return json(res);
+  }
+  // Gemini احتياطي
   if (env.GEMINI_API_KEY) {
     const system = systemPrompt(today, contextText(q, 18000));
     const res = await tryGemini(env, system, q, deadline, errs);
-    if (res) return json(res);
-  }
-  // Groq بديل سريع (سياق أصغر عشان حد التوكنز في الفري تير)
-  if (env.GROQ_API_KEY) {
-    const system = systemPrompt(today, contextText(q, 6000));
-    const res = await tryGroq(env, system, q, deadline, errs);
     if (res) return json(res);
   }
   return json(
