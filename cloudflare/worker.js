@@ -54,34 +54,72 @@ async function ask(req, env) {
   const today = new Date().toISOString().slice(0, 10);
   const system =
     "أنت المساعد الشخصي للمستخدم في الضرائب المصرية وكسب العمل (المرتبات والأجور) والمحاسبة عامة. " +
-    "التاريخ اليوم: " + today + ". رد بالعربية المبسطة (مصري مفهوم) وباختصار مفيد، وبأسلوب منظم بنقط لو الإجابة طويلة. " +
-    "اعتمد أولًا على السياق المرفق (مرجع القوانين والمحاسبة وسجل الأخبار): ابحث فيه عن الإجابة واستخدمه قبل أي معلومة عامة. " +
-    "لو السؤال عن المحاسبة أو شغل المحاسب أو معايير المحاسبة أو التأمينات أو القيمة المضافة أو كسب العمل أو مواعيد أو كتب دورية، فاستخرج الإجابة من السياق وحدد المصدر الرسمي برابطه لو موجود. " +
-    "لا تخترع نسبًا أو شرائح أو مواعيد أو أرقام مواد قانونية؛ لو المعلومة غير موجودة في السياق فصرّح بذلك واقترح الرابط الرسمي المناسب من السياق. " +
-    "فرّق دائمًا بين الخبر/التصريح والنص القانوني المنشور في الجريدة الرسمية، ووسم «يحتاج مراجعة محاسبية» لأي معلومة تمس نسبًا أو شرائح أو مواعيد.\n\nالسياق:\n" +
+    "التاريخ اليوم: " + today + ". رد بالعربية المبسطة (مصري مفهوم) وباختصار مفيد ومن غير حشو، وبأسلوب منظم بنقط لو الإجابة طويلة. " +
+    "جاوب على أي سؤال يخص الضرائب المصرية وكسب العمل والمحاسبة، زي أي مساعد ذكاء اصطناعي. " +
+    "اعتمد أولًا على السياق المرفق (مرجع القوانين والمحاسبة وسجل الأخبار) واذكر المصدر الرسمي برابطه لو موجود فيه. " +
+    "لو السؤال مش في السياق، جاوب من معرفتك العامة بالمحاسبة والقانون المصري، ووضّح إن الإجابة مش من المرجع المسجل. " +
+    "لا تخترع نسبًا أو شرائح أو مواعيد أو أرقام مواد قانونية؛ لو مش متأكد فصرّح بذلك ووجّه المستخدم للمصدر الرسمي (مصلحة الضرائب eta.gov.eg، وزارة المالية mof.gov.eg، الجريدة الرسمية). " +
+    "فرّق بين الخبر/التصريح والنص القانوني المنشور في الجريدة الرسمية، ووسم «يحتاج مراجعة محاسبية» لأي معلومة تمس نسبًا أو شرائح أو مواعيد.\n\nالسياق:\n" +
     contextText();
 
-  const url =
-    "https://generativelanguage.googleapis.com/v1beta/models/" +
-    encodeURIComponent(env.MODEL) + ":generateContent";
-  const resp = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: "user", parts: [{ text: q }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 1200 },
-    }),
+  // لو الموديل الأساسي مزحوم أو مش متاح، نجرب موديلات flash بديلة (pro مش متاح في الفري تير)
+  const models = [env.MODEL, "gemini-flash-latest", "gemini-3.5-flash", "gemini-flash-lite-latest", "gemini-2.0-flash"]
+    .filter((m, i, a) => m && a.indexOf(m) === i);
+  const payload = JSON.stringify({
+    systemInstruction: { parts: [{ text: system }] },
+    contents: [{ role: "user", parts: [{ text: q }] }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 4096 },
   });
-  if (!resp.ok) {
-    const t = await resp.text();
-    return json({ error: "provider " + resp.status, detail: t.slice(0, 300) }, 502);
+  const errs = [];
+  const deadline = Date.now() + 38000; // لازم نرد قبل ما الصفحة تستسلم (45 ثانية)
+  for (const model of models) {
+    if (Date.now() > deadline) break;
+    const url =
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+      encodeURIComponent(model) + ":generateContent";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (Date.now() > deadline) break;
+      let resp;
+      try {
+        resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: payload,
+          signal: AbortSignal.timeout(Math.min(20000, Math.max(3000, deadline - Date.now()))),
+        });
+      } catch (e) {
+        errs.push(model + " network");
+        await future(300);
+        continue;
+      }
+      if (resp.ok) {
+        const data = await resp.json();
+        const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+        const answer = parts.map((p) => p.text || "").join("").trim();
+        if (answer) return json({ answer, model });
+        errs.push(model + " empty answer");
+        break; // جرّب الموديل اللي بعده
+      }
+      const t = await resp.text();
+      const flat = t.replace(/\s+/g, " ");
+      const qi = flat.indexOf("Quota exceeded");
+      errs.push(model + " " + resp.status + ": " + (qi >= 0 ? flat.slice(qi, qi + 180) : flat.slice(0, 160)));
+      if (resp.status === 429) break; // خلصت حصة الموديل: جرّب اللي بعده على طول
+      if (resp.status >= 500) {
+        if (attempt === 0) { await future(400); continue; } // مزحوم: استنى وجرّب تاني
+        break; // جرّب الموديل اللي بعده
+      }
+      break; // موديل غير متاح: جرّب اللي بعده
+    }
   }
-  const data = await resp.json();
-  const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
-  const answer = parts.map((p) => p.text || "").join("").trim();
-  if (!answer) return json({ error: "empty answer from provider" }, 502);
-  return json({ answer });
+  return json(
+    { error: "assistant_busy", message: "المساعد السحابي مشغول دلوقتي، جرّب تاني بعد شوية.", detail: errs.join(" | ").slice(0, 600) },
+    503
+  );
+}
+
+function future(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export default {

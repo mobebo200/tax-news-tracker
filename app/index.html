@@ -70,7 +70,7 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 12px 22px;line
 <body>
 <header>
 <h1>دليلي المحاسبي والضريبي 🇪🇬</h1>
-<p>آخر تحديث: 2027-01-01 22:02 — الأخبار والقوانين من المصادر الرسمية</p>
+<p>آخر تحديث: 2027-01-01 22:59 — الأخبار والقوانين من المصادر الرسمية</p>
 <div class="searchbox">
 <input id="search" type="text" placeholder="ابحث في الأخبار والمرجع...">
 <span class="ico">🔍</span>
@@ -277,7 +277,7 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 12px 22px;line
       .replace(/ى/g,'ي')
       .replace(/[^ء-ي0-9a-z ]/g,' ');
   }
-  var stopwords={'في':1,'من':1,'علي':1,'الي':1,'عن':1,'ما':1,'هو':1,'هي':1,'هل':1,'كيف':1,'كم':1,'متي':1,'اي':1,'بعد':1,'قبل':1,'لو':1,'عايز':1,'عاوز':1,'يا':1,'باشا':1,'يعني':1};
+  var stopwords={'في':1,'من':1,'علي':1,'الي':1,'عن':1,'ما':1,'هو':1,'هي':1,'هل':1,'كيف':1,'كم':1,'كام':1,'متي':1,'امتي':1,'اي':1,'ايه':1,'ازاي':1,'فين':1,'مين':1,'بعد':1,'قبل':1,'لو':1,'عايز':1,'عاوز':1,'يا':1,'باشا':1,'يعني':1,'دلوقتي':1,'لسه':1,'لسنه':1,'سنه':1,'سنة':1,'العام':1,'عام':1,'الحد':1,'اقصي':1,'الأقصى':1,'الاقصي':1};
   var items=[];
   function collect(){
     items=[];
@@ -301,41 +301,12 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 12px 22px;line
     window.speechSynthesis.speak(u);
   }
   if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); }
-  function localAsk(){
-    var q=input.value.trim();
-    if(!q){ statusBox.textContent='اكتب سؤالك الأول أو دوس الميكروفون واسأل بصوتك.'; return; }
-    var seen={}; var toks=[];
-    var parts=norm(q).split(/\s+/);
-    for(var i=0;i<parts.length;i++){
-      var w=parts[i];
-      if(w.length>1 && !stopwords[w] && !seen[w]){ seen[w]=1; toks.push(w); }
-    }
-    var scored=[];
-    for(var j=0;j<items.length;j++){
-      var hay=norm(items[j].text); var score=0;
-      for(var k=0;k<toks.length;k++){ if(hay.indexOf(toks[k])>=0){ score++; } }
-      if(score>0){ scored.push({item:items[j], score:score}); }
-    }
-    scored.sort(function(a,b){ return b.score-a.score; });
-    var top=scored.slice(0,3);
-    var htmlOut=''; var plain='';
-    if(top.length){
-      plain='لقيت لك كده: ';
-      htmlOut='<strong>لقيت لك:</strong><ul>';
-      for(var n=0;n<top.length;n++){
-        var it=top[n].item;
-        htmlOut+='<li>'+esc(it.text)+(it.url?' <a href="'+it.url+'" target="_blank" rel="noopener">المصدر الرسمي</a>':'')+'</li>';
-        plain+=it.text.slice(0,300)+' ';
-      }
-      htmlOut+='</ul>';
-    } else {
-      plain='ما لقيتش إجابة مباشرة في الأخبار والمرجع المسجلين دلوقتي. جرّب كلمات تانية زي: كسب العمل، قيمة مضافة، تأمينات، معايير المحاسبة، كتب دورية، مواعيد الإقرارات. أو افتح المرجع من التبويب فوق.';
-      htmlOut='<strong>'+esc(plain)+'</strong>';
-    }
-    lastAnswer=plain;
-    answerBox.innerHTML=htmlOut;
+  function cloudFailed(){
+    var msg='المساعد السحابي مش رد دلوقتي (غالبًا مزحوم). استنى ثواني وابعت سؤالك تاني.';
+    lastAnswer=msg;
+    answerBox.innerHTML='<strong>'+esc(msg)+'</strong>';
     statusBox.textContent='';
-    if(autoBox.checked){ speak(plain); }
+    if(autoBox.checked){ speak(msg); }
   }
   async function ask(){
     var q=input.value.trim();
@@ -344,23 +315,24 @@ footer{text-align:center;color:#6b7a89;font-size:12px;padding:6px 12px 22px;line
       try{
         statusBox.textContent='بفكر من السحابة...';
         var ctrl=new AbortController();
-        var timer=setTimeout(function(){ ctrl.abort(); },30000);
+        var timer=setTimeout(function(){ ctrl.abort(); },45000);
         var resp=await fetch(ASK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q}),signal:ctrl.signal});
         clearTimeout(timer);
-        if(!resp.ok) throw new Error('cloud '+resp.status);
-        var data=await resp.json();
+        var data={};
+        try{ data=await resp.json(); }catch(e){}
+        if(!resp.ok){ throw new Error(data.message||('cloud '+resp.status)); }
         var ans=(data.answer||'').trim();
         if(!ans) throw new Error('empty');
         lastAnswer=ans;
-        answerBox.innerHTML='<strong>مساعدك السحابي:</strong><p>'+esc(ans).replace(/\n/g,'<br>')+'</p>';
+        answerBox.innerHTML='<strong>مساعدك الذكي:</strong><p>'+esc(ans).replace(/\n/g,'<br>')+'</p>';
         statusBox.textContent='';
         if(autoBox.checked){ speak(ans); }
         return;
       }catch(e){
-        statusBox.textContent='السحابة ما ردتش، بجاوب من الأخبار والمرجع المسجلين...';
+        // السحابة مشغولة/مش متاحة
       }
     }
-    localAsk();
+    cloudFailed();
   }
   askBtn.addEventListener('click', ask);
   input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ ask(); } });
